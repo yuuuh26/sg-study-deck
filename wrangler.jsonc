@@ -10,8 +10,8 @@
   "d1_databases": [
     {
       "binding": "DB",
-      "database_name": "sg-study-deck-backups",
-      "database_id": "18fa5a87-56c8-43de-bef3-b70c62d650cf"
+      "database_name": "personal-apps-shared",
+      "database_id": "60566fab-4eaa-45b1-866c-cbcfcc0f8dcc"
     }
   ]
 }
