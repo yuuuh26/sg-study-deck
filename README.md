@@ -70,7 +70,7 @@ Chromiumを独自に配置する環境では `SG_CHROMIUM_PATH`、Playwrightやf
 
 正規の配信元はCloudflare Workersです。画面と `/api/` を同じオリジンで配信し、D1へ保存します。GitHubはソース管理用。GitHub Pagesから別オリジンのWorkersへCookie認証を送る構成は採用していません。Pagesを入口にする場合も、正規URLへ移動してください。オリジンを変えるとIndexedDBと保存した音源は別領域になります。
 
-通常の再公開は `npx wrangler deploy`。`wrangler.jsonc` のD1 bindingはこのアプリ専用です。既存DBの削除や認証キーの上書きはしないでください。初回配信では、接続済みCloudflare APIから `npm run build` で生成した静的ファイルを内包するWorkerをアップロードしています。両方とも同じアプリ・同じAPI・同じD1を使います。
+通常の再公開は `npx wrangler deploy`。`wrangler.jsonc` のD1 bindingは共用DB `personal-apps-shared` です。`worker/schema.sql` の `sg_study_deck_` 接頭辞付き4テーブルだけを利用し、他アプリのテーブルやDB全体には変更を加えないでください。認証キー・端末登録・バックアップ履歴は維持し、共用DB全体を復元・削除しないでください。初回配信では、接続済みCloudflare APIから `npm run build` で生成した静的ファイルを内包するWorkerをアップロードしています。両方とも同じアプリ・同じAPI・同じD1を使います。
 
 ## 取り扱い
 
